@@ -1,0 +1,112 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 10,
+    "margin-left": 16,
+    "margin-right": 16,
+    "spacing": 0,
+
+    "modules-left": ["clock", "group/connections", "hyprland/workspaces"],
+    "modules-center": ["mpris"],
+    "modules-right": ["custom/notification", "battery", "pulseaudio", "custom/expand"],
+
+    /* Standalone Clock Module */
+    "clock": {
+        "format": "  {:%I:%M %p}",
+        "tooltip": false
+    },
+
+    /* Group to keep WiFi, Bluetooth, and Udiskie in one unified pill */
+    "group/connections": {
+        "orientation": "horizontal",
+        "modules": [
+            "network",
+            "bluetooth",
+            "custom/udiskie"
+        ]
+    },
+
+    "network": {
+        "format-wifi": "󰤢",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤮",
+        "tooltip-format": "{essid} ({signalStrength}%)",
+        "on-click": "networkmanager_dmenu"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "rofi-bluetooth"
+    },
+
+    "custom/udiskie": {
+        "format": "󱊞",
+        "tooltip": true,
+        "tooltip-format": "Left-click: Manage Disks",
+        "on-click": "udiskie-dmenu || ghostty -e yazi"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "all-outputs": true,
+        "format-icons": {
+            "default": "◯",
+            "active": "◆"
+        }
+    },
+
+    "mpris": {
+        "format": "  {title}",
+        "format-paused": "  {title}",
+        "max-length": 35
+    },
+
+    "pulseaudio": {
+        "format": "  {volume}%",
+        "format-muted": " muted",
+        "on-click": "pavucontrol"
+    },
+
+    "battery": {
+        "format": "  {capacity}%",
+        "format-charging": "󱐤  {capacity}%",
+        "states": {
+            "warning": 30,
+            "critical": 15
+        }
+    },
+
+    "custom/expand": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "wlogout"
+    },
+
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "<span foreground='#81a1c1'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='#81a1c1'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited-notification": "<span foreground='#81a1c1'><sup></sup></span>",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "<span foreground='#81a1c1'><sup></sup></span>",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click-release": "swaync-client -t -sw",
+        "on-click-right-release": "swaync-client -d -sw",
+        "escape": true
+    }
+}

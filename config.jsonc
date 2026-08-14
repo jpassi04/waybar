@@ -1,0 +1,39 @@
+{
+    "layer": "top",
+    "position": "top",
+    "width": 2540,
+    "height": 27,
+    "margin": "5 0",
+    "group/left": {
+        "orientation": "horizontal",
+        "modules": [
+            "hyprland/workspaces",
+            "mpris"
+        ]
+    },
+    "group/right": {
+        "orientation": "horizontal",
+        "modules": [
+            "bluetooth", "group/group-volume", "network", "tray"
+        ]
+    },
+    "group/right-hidden": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 500,
+            "transition-left-to-right": true,
+            "click-to-reveal": true
+        },
+        "modules": [
+            "custom/arrow-left", "cpu", "load", "memory"
+        ]
+    },
+    "group/right-hidden-top": {
+        "orientation": "horizontal",
+        "modules": ["group/right-hidden", "custom/ctlcenter"]
+    },
+    "modules-left":   ["group/left"],
+    "modules-center": ["clock"],
+    "modules-right":  ["group/right", "group/right-hidden-top"],
+    "include": ["/home/julian/.config/waybar/modules.jsonc"]
+}
